@@ -29,6 +29,7 @@ def publish(text, target):
         with os.fdopen(handle, "w", encoding="utf-8", newline="\n") as stream:
             stream.write(text + "\n")
         os.replace(staging, target)
+        os.chmod(target, 0o644)
     except BaseException:
         Path(staging).unlink(missing_ok=True)
         raise
